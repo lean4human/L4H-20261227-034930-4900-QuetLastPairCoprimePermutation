@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "93886d70bf32292a01e6160e10ea293e5a2485bdf601ed07870ec164e364fd11",
-      "source": {
-        "revision": "a9ccd68a51b515b0eda8db0372ed99489dd822cf",
-        "path": "README.md",
-        "sha256": "d006c4e57acb554376f6d34b0a67ae647dbe7c5252c94b8372d0cab7eeb90ac7",
-        "authors": [
-          "Leroy Quet"
-        ],
-        "locator": "Leroy Quet, OEIS A124653, revision eleven, lines five and six, last pair rule and permutation question.",
-        "prior_credit": "Leroy Quet asked the permutation question in December 2006. Ray Chandler extended the table and supplied the program for this rule. Michael De Vlieger’s factor test for Quet’s companion sequence also gives a way to check individual choices here."
-      },
       "reading": {
         "en": {
           "statement": "Does Quet’s sequence based on the reduced residues of $a(n-1)+a(n-2)$ give a permutation of the positive integers? In other words, are all $a(n)$ positive for $n\\ge1$, with exactly one index $n\\ge1$ satisfying $a(n)=k$ for every positive integer $k$?",
@@ -35,7 +23,43 @@
           "title": "Quet 根据前两项之和选数的互素规则能生成正整数排列吗？",
           "value": "判断数列能否把每个正整数都恰好取到一次。每一步只把末尾两项相加。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first two positions are fixed and included in the permutation. Position zero and value zero are excluded. There is no upper bound on a witness position.",
+        "correspondence": {
+          "conclusion": "The map from positive indices to terms is a bijection onto the positive integers.",
+          "correspondence": "Each update sums the two newest terms. The bound on the test number is inclusive and its coprimality with that sum selects precisely the residue list. The candidate must be positive, unused anywhere and coprime to each test number. A prime above both the sum and all previous entries qualifies. The natural infimum therefore takes the least eligible value. Prepending this value puts it at the head of the new state. Default list values are never used at the required indices. Positivity is explicit. Each positive value is quantified before its unique positive preimage. Neither coverage nor injectivity is imposed on any input.",
+          "definitions": "All indices and choices in the question are positive integers. The list at each state stores the entire prefix in reverse order. At every update there are at least two previous entries. The two head positions give the sum, whereas membership tests use the full list. The candidate may exceed the sum.",
+          "hypotheses": "Set $a(1)=1$ and $a(2)=2$. For each integer $n\\ge3$ put\n$$s=a(n-1)+a(n-2),\\qquad R(s)=\\{r\\in\\mathbb Z:1\\le r\\le s,\\ \\gcd(r,s)=1\\}.$$\nChoose $a(n)$ to be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ such that $\\gcd(r,k)=1$ for every $r\\in R(s)$. The bound $s$ applies only to $r$. An unused prime larger than $s$ always qualifies.",
+          "reviewer": "site-review-IW39M0-G33OqLsyCKlhU4VSqU5NhlK--yPGm3K3xtP4",
+          "scope": "The first two positions are fixed and included in the permutation. Position zero and value zero are excluded. There is no upper bound on a witness position.",
+          "source_statement": "Does Quet’s sequence based on the reduced residues of $a(n-1)+a(n-2)$ give a permutation of the positive integers? In other words, are all $a(n)$ positive for $n\\ge1$, with exactly one index $n\\ge1$ satisfying $a(n)=k$ for every positive integer $k$?"
+        },
+        "dependencies": "Natural numbers, coprimality, addition, finite lists, membership, recursion, infimum of a nonempty set of natural numbers and existence of arbitrarily large primes.",
+        "domains": "All indices and choices in the question are positive integers. The list at each state stores the entire prefix in reverse order. At every update there are at least two previous entries. The two head positions give the sum, whereas membership tests use the full list. The candidate may exceed the sum.",
+        "evidence": {
+          "audit_sha256": "3a526f6e635fe065796518e6270642796c18c4446f449340a2532d04077d87cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e91a2468ed02840e339d2c6f71f62f37716bd16e2bb8a62207e9a98a9dfb75af"
+        },
+        "nonvacuity": "The rule always has an eligible choice. Its first five terms in order are one, two, three, five and four. A decision is required for all positive values.",
+        "preparer": "site-publication-a9ccd68a51b515b0eda8db0372ed99489dd822cf",
+        "reviewer": "site-review-IW39M0-G33OqLsyCKlhU4VSqU5NhlK--yPGm3K3xtP4",
+        "source_sha256": "d006c4e57acb554376f6d34b0a67ae647dbe7c5252c94b8372d0cab7eeb90ac7",
+        "target_digest": "93886d70bf32292a01e6160e10ea293e5a2485bdf601ed07870ec164e364fd11"
+      },
+      "source": {
+        "authors": [
+          "Leroy Quet"
+        ],
+        "locator": "Leroy Quet, OEIS A124653, revision eleven, lines five and six, last pair rule and permutation question.",
+        "path": "README.md",
+        "prior_credit": "Leroy Quet asked the permutation question in December 2006. Ray Chandler extended the table and supplied the program for this rule. Michael De Vlieger’s factor test for Quet’s companion sequence also gives a way to check individual choices here.",
+        "revision": "a9ccd68a51b515b0eda8db0372ed99489dd822cf",
+        "sha256": "d006c4e57acb554376f6d34b0a67ae647dbe7c5252c94b8372d0cab7eeb90ac7"
+      },
+      "state": "ready",
+      "target_digest": "93886d70bf32292a01e6160e10ea293e5a2485bdf601ed07870ec164e364fd11"
     }
   }
 }
